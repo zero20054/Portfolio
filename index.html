@@ -4,17 +4,1054 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>冨永 元 | Game Planner Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; background-color: #1a1a1a; text-align: center; }
-    img { max-width: 1000px; width: 100%; height: auto; display: block; margin: 10px auto; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+    :root {
+      --bg-main: #070b14;
+      --bg-card: #0d1424;
+      --bg-card-hover: #111c33;
+      --border-subtle: rgba(0, 240, 255, 0.16);
+      --border-bright: rgba(0, 240, 255, 0.55);
+      --cyan: #00f0ff;
+      --green: #00ff9d;
+      --amber: #ffb800;
+      --text-main: #e8f1ff;
+      --text-sub: #94a8c8;
+      --text-muted: #647a9e;
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.75;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      border-radius: 50%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6.5rem 1.25rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 11, 20, 0.65) 0%, rgba(7, 11, 20, 0.88) 70%, var(--bg-main) 100%),
+        url('images/siege.png') center/cover no-repeat;
+      filter: saturate(1.1) contrast(1.05);
+      transform: scale(1.03);
+      z-index: -2;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.16) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+      border: 1px solid var(--border-bright);
+      background: rgba(0, 240, 255, 0.08);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 55%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.25));
+    }
+
+    .hero-name {
+      font-size: clamp(1.15rem, 3vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .hero-catch {
+      font-size: clamp(1rem, 2.6vw, 1.35rem);
+      color: var(--text-sub);
+      margin-bottom: 2.25rem;
+      font-weight: 500;
+    }
+
+    .hero-catch strong {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #00a8ff);
+      color: #04101d;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.55);
+    }
+
+    .btn-outline {
+      background: rgba(13, 20, 36, 0.75);
+      color: var(--cyan);
+      border-color: var(--border-bright);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 240, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem 5rem;
+    }
+
+    section {
+      padding-top: 5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+      border-left: 4px solid var(--cyan);
+      padding-left: 1rem;
+    }
+
+    .section-en {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    /* Profile & Skills */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.5rem;
+    }
+
+    .cyber-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.75rem;
+      position: relative;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .cyber-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 36px;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .cyber-card:hover {
+      border-color: var(--border-bright);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .career-text {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+
+    .career-text p + p {
+      margin-top: 0.85rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .skill-item {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .skill-desc {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    /* Works */
+    .works-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .work-top {
+      padding: 1.75rem 1.75rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .work-num {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--green);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+
+    .badge.green {
+      background: rgba(0, 255, 157, 0.1);
+      color: var(--green);
+      border-color: rgba(0, 255, 157, 0.3);
+    }
+
+    .work-body {
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .work-media {
+      position: relative;
+    }
+
+    .screenshot-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      cursor: zoom-in;
+      background: #000;
+    }
+
+    .screenshot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .screenshot-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(7, 11, 20, 0.8);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      pointer-events: none;
+    }
+
+    .gallery-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .work-overview {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-box {
+      background: rgba(7, 11, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .info-box p {
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    /* Points (3 columns) */
+    .points-section {
+      padding: 0 1.75rem 1.75rem;
+    }
+
+    .points-heading {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .points-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0, 255, 157, 0.35), transparent);
+    }
+
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .point-card {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(0, 240, 255, 0.14);
+      border-radius: 10px;
+      padding: 1.15rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .point-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .point-num {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .point-card h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .point-card p {
+      font-size: 0.87rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* Goal & Contact */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(13, 20, 36, 0.95), rgba(7, 16, 30, 0.95));
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      padding: 2.25rem;
+      text-align: center;
+      box-shadow: 0 0 36px rgba(0, 240, 255, 0.1);
+    }
+
+    .goal-label {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .goal-text {
+      font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 2rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .email-pill {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .copy-feedback {
+      font-size: 0.82rem;
+      color: var(--green);
+      margin-top: 0.75rem;
+      min-height: 1.2em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 1000;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 88vh;
+      border-radius: 8px;
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.25);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.25rem;
+      background: rgba(13, 20, 36, 0.9);
+      color: #ffffff;
+      border: 1px solid var(--border-bright);
+      border-radius: 6px;
+      padding: 0.45rem 0.9rem;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive (Mobile Optimization) */
+    @media (max-width: 860px) {
+      .profile-grid,
+      .work-body,
+      .points-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .work-top,
+      .work-body,
+      .points-section {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+      }
+
+      .cyber-card {
+        padding: 1.35rem;
+      }
+
+      .contact-card {
+        padding: 1.6rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-inner {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand {
+        font-size: 0.82rem;
+      }
+
+      nav ul {
+        gap: 0.85rem;
+      }
+
+      nav a {
+        font-size: 0.7rem;
+      }
+
+      .hero {
+        min-height: 82vh;
+        padding-top: 5.5rem;
+      }
+
+      .gallery-2x2 {
+        gap: 0.5rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
-  <img src="GAME PLANNER PORTFOLIO/1.png" alt="表紙">
-  <img src="GAME PLANNER PORTFOLIO/2.png" alt="プロフィール">
-  <img src="GAME PLANNER PORTFOLIO/3.png" alt="作品1">
-  <img src="GAME PLANNER PORTFOLIO/4.png" alt="作品2">
-  <img src="GAME PLANNER PORTFOLIO/5.png" alt="作品3">
-  <img src="GAME PLANNER PORTFOLIO/6.png" alt="まとめ">
+
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">GEN TOMINAGA</a>
+      <nav>
+        <ul>
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-tag">GAME PLANNER PORTFOLIO</div>
+      <h1>GAME PLANNER<br>PORTFOLIO</h1>
+      <p class="hero-name">冨永 元</p>
+      <p class="hero-catch"><strong>「戦略と自由」</strong>を形にするアクションゲーム企画者</p>
+      <div class="hero-actions">
+        <a href="#works" class="btn btn-primary">制作実績を見る</a>
+        <a href="#profile" class="btn btn-outline">プロフィール＆スキル</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Profile & Skills -->
+    <section id="profile" class="reveal">
+      <div class="section-header">
+        <span class="section-en">01 // PROFILE &amp; SKILLS</span>
+        <h2>プロフィール＆スキル</h2>
+      </div>
+
+      <div class="profile-grid">
+        <div class="cyber-card">
+          <h3 class="card-title">経歴</h3>
+          <div class="career-text">
+            <p>高校卒業後、水産業に就職。</p>
+            <p>退職後、バンタンゲームアカデミーに入学し、UnityやBlenderを用いたゲーム制作と企画立案を学ぶ。</p>
+            <p>現在は学業と並行し、アクションやFPSを中心に個人制作を継続中。</p>
+          </div>
+        </div>
+
+        <div class="cyber-card">
+          <h3 class="card-title">スキル</h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-name">企画立案</div>
+              <div class="skill-desc">ゲームのコアとなる面白さの設計、仕様書の作成</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">ゲーム制作・実装</div>
+              <div class="skill-desc">Unity、Blender、Visual Studio Codeを用いたプロトタイプ制作</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">レベルデザイン・調整</div>
+              <div class="skill-desc">テストプレイを通じた難易度や操作感のパラメータ調整</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section id="works">
+      <div class="section-header reveal">
+        <span class="section-en">02 // WORKS</span>
+        <h2>制作実績</h2>
+      </div>
+
+      <div class="works-stack">
+
+        <!-- Work 1: SIEGE -->
+        <article class="work-card reveal">
+          <div class="work-top">
+            <div>
+              <span class="work-num">WORK 01</span>
+              <h3 class="work-title">SIEGE</h3>
+            </div>
+            <div class="badge-group">
+              <span class="badge">3D固定視点タクティカル籠城サバイバルFPS</span>
+              <span class="badge green">2〜3ヶ月（個人制作）</span>
+            </div>
+          </div>
+
+          <div class="work-body">
+            <div class="work-media">
+              <div class="screenshot-wrap" onclick="openLightbox('images/siege.png', 'SIEGE ゲーム画面')">
+                <img src="images/siege.png" alt="SIEGE ゲーム画面">
+                <span class="zoom-hint">タップで拡大</span>
+              </div>
+            </div>
+
+            <div class="work-overview">
+              <div class="info-box">
+                <span class="info-label">企画コンセプト（どんな面白さか）</span>
+                <p>プレイヤーは銃撃による拠点防衛に集中し、たった一人の味方に物資補給を任せながら生き残るタクティカル防衛FPS。</p>
+              </div>
+              <div class="info-box">
+                <span class="info-label">ターゲット（誰に遊んでほしいか）</span>
+                <p>複雑な移動操作よりも、狙撃の腕や拠点強化といった「戦略的な駆け引き」で防衛戦を楽しみたいプレイヤー。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="points-section">
+            <div class="points-heading">こだわった点・工夫した点（プランナーとしての思考）</div>
+            <div class="points-grid">
+              <div class="point-card">
+                <span class="point-num">POINT 01</span>
+                <h4>操作のシンプル化</h4>
+                <p>基本アクションを「射撃」と「武器の切り替え」に絞り、マウスだけでも直感的に遊べるように設計。移動の手間を省くことで、戦況判断や戦略に集中できるようにした。</p>
+              </div>
+              <div class="point-card">
+                <span class="point-num">POINT 02</span>
+                <h4>遊びの幅の広がり</h4>
+                <p>「拠点強化」の仕様を導入。ただ敵を撃つだけでなく、資源をどこに使うかの選択によって、不利な状況からでも少しずつ戦況を打開できる達成感を作った。</p>
+              </div>
+              <div class="point-card">
+                <span class="point-num">POINT 03</span>
+                <h4>手触り・パラメータ調整</h4>
+                <p>テストプレイを繰り返し、射撃時の反動やヒット時の細かな演出を調整。固定視点でも単調にならず、撃っていて気持ちいい手触りを追求した。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 2: CYBER SHOOTING -->
+        <article class="work-card reveal">
+          <div class="work-top">
+            <div>
+              <span class="work-num">WORK 02</span>
+              <h3 class="work-title">CYBER SHOOTING</h3>
+            </div>
+            <div class="badge-group">
+              <span class="badge">3Dレールシューティングゲーム</span>
+              <span class="badge green">2〜3ヶ月（個人制作）</span>
+            </div>
+          </div>
+
+          <div class="work-body">
+            <div class="work-media">
+              <div class="screenshot-wrap" onclick="openLightbox('images/cyber_shooting.png', 'CYBER SHOOTING ゲーム画面')">
+                <img src="images/cyber_shooting.png" alt="CYBER SHOOTING ゲーム画面">
+                <span class="zoom-hint">タップで拡大</span>
+              </div>
+            </div>
+
+            <div class="work-overview">
+              <div class="info-box">
+                <span class="info-label">企画コンセプト（どんな面白さか）</span>
+                <p>上下・左右・中央のレーンを素早く切り替え、迫りくるギミックを回避しながら敵を撃ち抜くスピード感あふれる3Dレールシューティング。</p>
+              </div>
+              <div class="info-box">
+                <span class="info-label">ターゲット（誰に遊んでほしいか）</span>
+                <p>瞬時の判断力を使ったレーン移動で、攻撃と回避のスリルをテンポよく楽しみたいプレイヤー。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="points-section">
+            <div class="points-heading">こだわった点・工夫した点（プランナーとしての思考）</div>
+            <div class="points-grid">
+              <div class="point-card">
+                <span class="point-num">POINT 01</span>
+                <h4>操作のシンプル化</h4>
+                <p>「WASDでのレーン移動」と「マウスの左クリックでの射撃」のみでクリアできる直感的な操作に設計。誰でも迷わず爽快感を味わえるようにした。</p>
+              </div>
+              <div class="point-card">
+                <span class="point-num">POINT 02</span>
+                <h4>遊びの幅の広がり</h4>
+                <p>アイテムの仕様を導入。アイテムの取得や使いどころによって難易度に振れ幅を持たせ、アクションが苦手な人から上級者まで楽しめるバランスを目指した。</p>
+              </div>
+              <div class="point-card">
+                <span class="point-num">POINT 03</span>
+                <h4>テンポ・ギミック調整</h4>
+                <p>レーン移動の反応速度や、ギミックが迫ってくるタイミングをテストプレイで微調整し、理不尽さをなくして「ギリギリ避けられる気持ちよさ」を追求した。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work 3: CYBER SPHERE -->
+        <article class="work-card reveal">
+          <div class="work-top">
+            <div>
+              <span class="work-num">WORK 03</span>
+              <h3 class="work-title">CYBER SPHERE</h3>
+            </div>
+            <div class="badge-group">
+              <span class="badge">3Dアクションゲーム</span>
+              <span class="badge green">2〜3ヶ月（個人制作）</span>
+            </div>
+          </div>
+
+          <div class="work-body">
+            <div class="work-media">
+              <div class="gallery-2x2">
+                <div class="screenshot-wrap" onclick="openLightbox('images/cyber_sphere_1.png', 'CYBER SPHERE 画面1')">
+                  <img src="images/cyber_sphere_1.png" alt="CYBER SPHERE 画面1">
+                </div>
+                <div class="screenshot-wrap" onclick="openLightbox('images/cyber_sphere_2.png', 'CYBER SPHERE 画面2')">
+                  <img src="images/cyber_sphere_2.png" alt="CYBER SPHERE 画面2">
+                </div>
+                <div class="screenshot-wrap" onclick="openLightbox('images/cyber_sphere_3.png', 'CYBER SPHERE 画面3')">
+                  <img src="images/cyber_sphere_3.png" alt="CYBER SPHERE 画面3">
+                </div>
+                <div class="screenshot-wrap" onclick="openLightbox('images/cyber_sphere_4.png', 'CYBER SPHERE 画面4')">
+                  <img src="images/cyber_sphere_4.png" alt="CYBER SPHERE 画面4">
+                </div>
+              </div>
+              <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.5rem; text-align: right;">※各画像をタップすると拡大表示されます</p>
+            </div>
+
+            <div class="work-overview">
+              <div class="info-box">
+                <span class="info-label">企画コンセプト（どんな面白さか）</span>
+                <p>「ドローン操作の基礎訓練」をテーマに、全10ステージのミッションを攻略していく3Dアクション。最初は移動のみの状態から始まり、ステージを進めるごとに新しいアクションやギミックが次々と解放され、自分の成長を実感できるゲーム。</p>
+              </div>
+              <div class="info-box">
+                <span class="info-label">ターゲット（誰に遊んでほしいか）</span>
+                <p>できることが少しずつ増えていく成長感や、ギミックに合わせて多彩なアクションを使い分ける攻略を楽しみたいプレイヤー。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="points-section">
+            <div class="points-heading">こだわった点・工夫した点（プランナーとしての思考）</div>
+            <div class="points-grid">
+              <div class="point-card">
+                <span class="point-num">POINT 01</span>
+                <h4>段階的なアクション解放（レベルデザイン）</h4>
+                <p>最初は移動のみに制限し、ステージ進行に合わせてジャンプ、射撃、ダッシュ、2段ジャンプ、視点切り替えなどを順次解放。プレイヤーが操作に迷わず、自然とルールを習得できる導線を設計した。</p>
+              </div>
+              <div class="point-card">
+                <span class="point-num">POINT 02</span>
+                <h4>遊びの幅の広がり（多様なギミックと移動）</h4>
+                <p>地上での「壁登り」や「水中移動（潜水・浮上）」など、ステージごとに異なる環境ギミックを用意。解放されたアクションを組み合わせて攻略する立体的な遊びを作った。</p>
+              </div>
+              <div class="point-card">
+                <span class="point-num">POINT 03</span>
+                <h4>没入感を高める演出・サウンド調整</h4>
+                <p>ローディング画面の実装や、水中と地上でSE（効果音）を切り替える仕様を導入。さらにゴール時やタイトル画面へ戻る際のBGMフェードアウトなど、プレイの区切りが心地よく感じられる演出にこだわった。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Goal & Contact -->
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <span class="section-en">03 // FUTURE GOAL &amp; CONTACT</span>
+        <h2>今後の目標・連絡先</h2>
+      </div>
+
+      <div class="contact-card">
+        <span class="goal-label">FUTURE GOAL</span>
+        <p class="goal-text">コンシューマーゲームでアクションゲームのシナリオと企画をしたい</p>
+
+        <div class="contact-actions">
+          <span class="email-pill" id="emailText">zero200545002@gmail.com</span>
+          <a href="mailto:zero200545002@gmail.com" class="btn btn-primary">メールを送る</a>
+          <button type="button" class="btn btn-outline" onclick="copyEmail()">アドレスをコピー</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Gen Tominaga — Game Planner Portfolio
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">CLOSE [ESC]</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = alt;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function copyEmail() {
+      const email = document.getElementById('emailText').textContent;
+      const fb = document.getElementById('copyFeedback');
+      navigator.clipboard.writeText(email).then(() => {
+        fb.textContent = 'メールアドレスをコピーしました！';
+        setTimeout(() => { fb.textContent = ''; }, 2500);
+      }).catch(() => {
+        fb.textContent = 'コピーに失敗しました。手動で選択してください。';
+      });
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
